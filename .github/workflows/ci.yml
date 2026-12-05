@@ -1,0 +1,11 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: C++ tests
+        run: g++ -std=c++11 -O2 -Wall -Wextra -Wpedantic tests/test_follow_smoothing.cpp -o t && ./t
+      - name: Python tests (incl. C++/Python parity)
+        run: python3 -m unittest discover -s tests -v
